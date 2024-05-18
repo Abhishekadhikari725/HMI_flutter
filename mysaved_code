@@ -1,0 +1,138 @@
+// ignore_for_file: prefer_const_constructors
+
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:image_picker/image_picker.dart';
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: appBar(),
+      body: body(context),
+    );
+  }
+
+  Padding body(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          // Button for choosing photo from gallery
+          buildOptionButton(
+            context,
+            icon: Icons.photo_library, // Icon from Flutter's Icons library
+            label: "Choose photo from gallery", // Label for the button
+            onPressed: () => pickImage(
+                ImageSource.gallery), // Function to pick image from gallery
+          ),
+          SizedBox(height: 20), // Spacing between buttons
+          // Button for clicking a picture
+          buildOptionButton(
+            context,
+            icon: Icons.camera_alt, // Icon from Flutter's Icons library
+            label: "Click picture", // Label for the button
+            onPressed: () => pickImage(
+                ImageSource.camera), // Function to pick image from camera
+          ),
+          SizedBox(height: 20), // Spacing between buttons
+          // Button for manual entry
+          buildOptionButton(
+            context,
+            icon: Icons.edit, // Icon from Flutter's Icons library
+            label: "Manual entry", // Label for the button
+            onPressed: () =>
+                manualEntry(context), // Function to handle manual entry
+          ),
+        ],
+      ),
+    );
+  }
+
+  AppBar appBar() {
+    return AppBar(
+      title: Text(
+        "Danfross",
+        style: TextStyle(
+            color: Colors.red, fontSize: 18, fontWeight: FontWeight.bold),
+      ),
+      centerTitle: true,
+      backgroundColor: Color.fromARGB(255, 14, 55, 89),
+      elevation: 2.0,
+      leading: GestureDetector(
+        onTap: () {},
+        child: Container(
+          margin: EdgeInsets.all(10),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+              color: Color.fromARGB(255, 245, 246, 247),
+              borderRadius: BorderRadius.circular(10)),
+          child: SvgPicture.asset(
+            'assets/icons/back-arrow.svg',
+            height: 20,
+            width: 20,
+          ),
+        ),
+      ),
+      actions: [
+        GestureDetector(
+          onTap: () {},
+          child: Container(
+            margin: EdgeInsets.all(10),
+            alignment: Alignment.center,
+            width: 37,
+            decoration: BoxDecoration(
+                color: Color.fromARGB(255, 245, 246, 247),
+                borderRadius: BorderRadius.circular(10)),
+            child: SvgPicture.asset(
+              'assets/icons/home-icon-silhouette.svg',
+              height: 20,
+              width: 20,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget buildOptionButton(BuildContext context,
+      {required IconData icon,
+      required String label,
+      required VoidCallback onPressed}) {
+    return ElevatedButton.icon(
+      style: ElevatedButton.styleFrom(
+        foregroundColor: Colors.white,
+        padding: EdgeInsets.symmetric(vertical: 16.0, horizontal: 20.0),
+        backgroundColor: Colors.blueAccent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
+      ),
+      icon: Icon(icon, size: 28),
+      label: Text(
+        label,
+        style: TextStyle(fontSize: 16),
+      ),
+      onPressed: onPressed,
+    );
+  }
+
+  Future<void> pickImage(ImageSource source) async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(source: source);
+    if (pickedFile != null) {
+      // Handle the selected image file
+      print('Image selected: ${pickedFile.path}');
+    } else {
+      print('No image selected.');
+    }
+  }
+
+  void manualEntry(BuildContext context) {
+    // Handle manual entry
+    print('Manual entry selected.');
+  }
+}
