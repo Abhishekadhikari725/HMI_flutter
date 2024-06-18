@@ -1,9 +1,34 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../appbar.dart';
+import 'Takephoto.dart';
+import 'package:camera/camera.dart';
 
-class ClickPhotoPage extends StatelessWidget {
-  const ClickPhotoPage({super.key});
+class ClickPhotoPage extends StatefulWidget {
+  final CameraDescription camera;
+
+  const ClickPhotoPage({super.key, required this.camera});
+
+  @override
+  _ClickPhotoPageState createState() => _ClickPhotoPageState();
+}
+
+class _ClickPhotoPageState extends State<ClickPhotoPage> {
+  String? _imagePath;
+
+  Future<void> _navigateAndCaptureImage(BuildContext context) async {
+    final imagePath = await Navigator.push<String>(
+      context,
+      MaterialPageRoute(
+          builder: (context) => TakePictureScreen(camera: widget.camera)),
+    );
+    if (imagePath != null) {
+      setState(() {
+        _imagePath = imagePath;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +48,7 @@ class ClickPhotoPage extends StatelessWidget {
             ),
             SizedBox(height: 20),
             ElevatedButton(
-              onPressed: () => pickImage(ImageSource.camera),
+              onPressed: () => _navigateAndCaptureImage(context),
               child: Text('Click picture'),
               style: ElevatedButton.styleFrom(
                 padding: EdgeInsets.symmetric(vertical: 15, horizontal: 20),
@@ -35,6 +60,14 @@ class ClickPhotoPage extends StatelessWidget {
                 elevation: 5,
               ),
             ),
+            SizedBox(height: 20),
+            if (_imagePath != null)
+              Center(
+                child: Image.file(
+                  File(_imagePath!),
+                  height: 200,
+                ),
+              ),
             SizedBox(height: 20),
             Text(
               "Instructions:",

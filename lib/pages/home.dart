@@ -1,14 +1,15 @@
+import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:image_picker/image_picker.dart';
 import '../appbar.dart';
 import 'ChoosefromGallery.dart';
-import 'ClickPhotoPage.dart';
 import 'ManualEntryPage.dart';
+import 'ClickPhotoPage.dart'; // Import the new camera screen
 
 class HomePage extends StatelessWidget {
-  const HomePage({Key? key}) : super(key: key);
+  final CameraDescription camera;
+
+  const HomePage({Key? key, required this.camera}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +49,8 @@ class HomePage extends StatelessWidget {
                   label: "Click picture",
                   onPressed: () => Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => ClickPhotoPage()),
+                    MaterialPageRoute(
+                        builder: (context) => ClickPhotoPage(camera: camera)),
                   ),
                 ),
                 SizedBox(height: 20),

@@ -1,11 +1,20 @@
+import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'pages/home.dart'; // Adjust the import if the path is different
 
-void main() {
-  runApp(MyApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final cameras = await availableCameras();
+  final firstCamera = cameras.first;
+
+  runApp(MyApp(camera: firstCamera));
 }
 
 class MyApp extends StatelessWidget {
+  final CameraDescription camera;
+
+  MyApp({required this.camera});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -14,12 +23,16 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
-      home: IntroScreen(),
+      home: IntroScreen(camera: camera),
     );
   }
 }
 
 class IntroScreen extends StatefulWidget {
+  final CameraDescription camera;
+
+  IntroScreen({required this.camera});
+
   @override
   _IntroScreenState createState() => _IntroScreenState();
 }
@@ -32,7 +45,8 @@ class _IntroScreenState extends State<IntroScreen> {
     Future.delayed(Duration(seconds: 3), () {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => HomePage()),
+        MaterialPageRoute(
+            builder: (context) => HomePage(camera: widget.camera)),
       );
     });
   }
