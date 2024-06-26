@@ -1,4 +1,4 @@
-# Project Timeline for Building HMI Mobile Application
+# Project Timeline for Building HMI Mobile Application <!CTRL + Shift + V to open preview>
 
 ## 1. Technology Decision Phase
 
