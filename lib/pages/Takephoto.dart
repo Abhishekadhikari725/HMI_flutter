@@ -47,17 +47,21 @@ class _TakePictureScreenState extends State<TakePictureScreen> {
     final originalFile = File(imagePath);
     final originalImage = img.decodeImage(await originalFile.readAsBytes());
 
-    // Define the rectangle for cropping (modify these values as needed)
-    const int cropX = 95;
-    const int cropY = 645;
-    const int cropWidth = 100;
-    const int cropHeight = 480;
+    
+    // Define the rectangle for cropping as a percentage of the image size
+    const double cropXPercentage = 0.1; // 10% from the left
+    const double cropYPercentage = 0.52; // 20% from the top
+    const double cropWidthPercentage = 0.757; // 80% of the image width
+    const double cropHeightPercentage = 0.0875; // 50% of the image height
 
-    final croppedImage =
-        img.copyCrop(originalImage!, cropY, cropX, cropWidth, cropHeight);
+    final int cropX = (originalImage!.width * cropXPercentage).round();
+    final int cropY = (originalImage.height * cropYPercentage).round();
+    final int cropWidth = (originalImage.width * cropWidthPercentage).round();
+    final int cropHeight = (originalImage.height * cropHeightPercentage).round();
+    final croppedImage = img.copyCrop(originalImage, cropX, cropY, cropWidth, cropHeight);
 
     // Rotate the image if necessary
-    final rotatedImage = img.copyRotate(croppedImage, 90);
+    final rotatedImage = img.copyRotate(croppedImage, 0);
 
     final croppedFilePath = '${imagePath}_cropped.jpg';
     final croppedFile = File(croppedFilePath);

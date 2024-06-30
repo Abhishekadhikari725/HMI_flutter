@@ -1,9 +1,61 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:image_cropper/image_cropper.dart';
 import '../appbar.dart';
 
-class ChooseFromGalleryPage extends StatelessWidget {
+class ChooseFromGalleryPage extends StatefulWidget {
   const ChooseFromGalleryPage({super.key});
+
+  @override
+  _ChooseFromGalleryPageState createState() => _ChooseFromGalleryPageState();
+}
+
+class _ChooseFromGalleryPageState extends State<ChooseFromGalleryPage> {
+  File? _selectedImage;
+
+  Future<void> pickImage(ImageSource source) async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(source: source);
+    if (pickedFile != null) {
+      File? croppedFile = await _cropImage(pickedFile.path);
+      if (croppedFile != null) {
+        setState(() {
+          _selectedImage = croppedFile;
+        });
+      }
+    } else {
+
+      print('No image selected.');
+    }
+  }
+
+  Future<File?> _cropImage(String imagePath) async {
+    CroppedFile? croppedFile = await ImageCropper().cropImage(
+      sourcePath: imagePath,
+      aspectRatioPresets: [
+        CropAspectRatioPreset.square,
+        CropAspectRatioPreset.ratio3x2,
+        CropAspectRatioPreset.original,
+        CropAspectRatioPreset.ratio4x3,
+        CropAspectRatioPreset.ratio16x9,
+      ],
+      uiSettings: [
+        AndroidUiSettings(
+          toolbarTitle: 'Crop Image',
+          toolbarColor: Colors.deepOrange,
+          toolbarWidgetColor: Colors.white,
+          initAspectRatio: CropAspectRatioPreset.original,
+          lockAspectRatio: false,
+        ),
+        IOSUiSettings(
+          minimumAspectRatio: 1.0,
+        ),
+      ],
+    );
+    return croppedFile != null ? File(croppedFile.path) : null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +88,25 @@ class ChooseFromGalleryPage extends StatelessWidget {
               ),
             ),
             SizedBox(height: 20),
+            if (_selectedImage != null)
+              Column(
+                children: [
+                  Text(
+                    'Preview:',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: 10),
+                  Image.file(
+                    _selectedImage!,
+                    height: 200,
+                  ),
+                  SizedBox(height: 20),
+                ],
+              ),
+            Spacer(),
             Text(
               "Instructions:",
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
@@ -76,16 +147,5 @@ class ChooseFromGalleryPage extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Future<void> pickImage(ImageSource source) async {
-    final picker = ImagePicker();
-    final pickedFile = await picker.pickImage(source: source);
-    if (pickedFile != null) {
-      // Handle the selected image file
-      print('Image selected: ${pickedFile.path}');
-    } else {
-      print('No image selected.');
-    }
   }
 }

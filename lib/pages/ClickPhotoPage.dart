@@ -60,12 +60,12 @@ class _ClickPhotoPageState extends State<ClickPhotoPage> {
                 elevation: 5,
               ),
             ),
-            SizedBox(height: 20),
+            SizedBox(height: 15),
             if (_imagePath != null)
               Center(
                 child: Image.file(
                   File(_imagePath!),
-                  height: 200,
+                  height: 100,
                 ),
               ),
             SizedBox(height: 20),
