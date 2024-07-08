@@ -4,7 +4,7 @@ import numpy as np
 import pytesseract
 
 # Paths to the images
-image_path = "Picture5.jpg"
+image_path = "/home/abhicodenow/Documents/Coding/first/lib/pythonbackend/uploads/CAP5186355957526207679.jpg_cropped.jpg"
 processed_image_path = "processed.jpg"
 
 # Preprocessing function
@@ -34,7 +34,7 @@ processed_image = preprocess_image(image_path)
 cv2.imwrite(processed_image_path, processed_image)
 
 # OCR extraction
-config = "--psm 6"  # Page segmentation mode
+config = "--psm 3"  # Page segmentation mode
 text = pytesseract.image_to_string(processed_image, config=config)
 
 # Extract serial number
@@ -46,3 +46,4 @@ for line in lines:
         break
 
 (serial_number, text, processed_image_path)
+print(text)

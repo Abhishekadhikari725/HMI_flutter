@@ -28,7 +28,7 @@ def ocr_space_file(filename, overlay=False, api_key='K83686622988957', language=
                           )
     return r.content.decode()
 
-json_content = ocr_space_file(filename='Picture2.jpg',overlay=False)
+json_content = ocr_space_file(filename='/home/abhicodenow/Documents/Coding/first/lib/pythonbackend/uploads/CAP5186355957526207679.jpg_cropped.jpg',overlay=False)
 content = json.loads(json_content)
 print(content['ParsedResults'][0]['ParsedText'])
 

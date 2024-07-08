@@ -3,9 +3,6 @@ import cv2
 import numpy as np
 import pytesseract
 
-# Paths to the images
-image_path_1 = "Picture5.jpg"
-image_path_2 = "Picture1.jpg"
 
 # Preprocessing function
 def preprocess_image(image_path):
@@ -27,7 +24,6 @@ def preprocess_image(image_path):
     
     # Additional denoising
     denoised = cv2.fastNlMeansDenoising(morph, h=30)
-    
     return denoised
 
 # OCR extraction function
@@ -38,11 +34,10 @@ def extract_text(image_path, psm, oem):
     return text
 
 # Test the images with different PSM and OEM settings
-text_1 = extract_text(image_path_1, psm=4, oem=3)
-text_2 = extract_text(image_path_2, psm=4, oem=3)
+def new_image(image_path_1):
+    text_1 = extract_text(image_path_1, psm=4, oem=3)
+    print("Extracted Text from Image :")
+    print(text_1)
+    return text_1
 
-print("Extracted Text from Image 1:")
-print(text_1)
 
-print("\nExtracted Text from Image 2:")
-print(text_2)

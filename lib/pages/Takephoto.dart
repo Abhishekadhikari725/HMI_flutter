@@ -49,10 +49,10 @@ class _TakePictureScreenState extends State<TakePictureScreen> {
 
     
     // Define the rectangle for cropping as a percentage of the image size
-    const double cropXPercentage = 0.1; // 10% from the left
-    const double cropYPercentage = 0.52; // 20% from the top
-    const double cropWidthPercentage = 0.757; // 80% of the image width
-    const double cropHeightPercentage = 0.0875; // 50% of the image height
+    const double cropXPercentage = 0.1;
+    const double cropYPercentage = 0.52;
+    const double cropWidthPercentage = 0.757; 
+    const double cropHeightPercentage = 0.0875; 
 
     final int cropX = (originalImage!.width * cropXPercentage).round();
     final int cropY = (originalImage.height * cropYPercentage).round();
@@ -103,7 +103,7 @@ class CameraOverlay extends StatelessWidget {
       children: [
         Container(
           decoration: BoxDecoration(
-            color: const Color.fromARGB(255, 0, 0, 0).withOpacity(0.7),
+            color: const Color.fromARGB(255, 0, 0, 0).withOpacity(0.0),
           ),
         ),
         Center(
@@ -111,13 +111,13 @@ class CameraOverlay extends StatelessWidget {
             width: 250,
             height: 60,
             decoration: BoxDecoration(
-              color: Color.fromARGB(0, 66, 234, 225).withOpacity(0.5),
+              color: Color.fromARGB(0, 66, 234, 225).withOpacity(0.0),
               border: Border.all(color: Colors.white, width: 2),
             ),
           ),
         ),
         Positioned(
-          bottom: 320, // Adjust this value as needed
+          bottom: 300, // Adjust this value as needed
           left: 0,
           right: 0,
           child: Center(

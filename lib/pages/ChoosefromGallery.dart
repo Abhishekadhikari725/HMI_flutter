@@ -1,9 +1,13 @@
 import 'dart:io';
-
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:image_cropper/image_cropper.dart';
+import 'package:http/http.dart' as http;
+import 'package:path/path.dart';
+import 'package:async/async.dart';
 import '../appbar.dart';
+import 'ResultPage.dart'; 
 
 class ChooseFromGalleryPage extends StatefulWidget {
   const ChooseFromGalleryPage({super.key});
@@ -26,7 +30,6 @@ class _ChooseFromGalleryPageState extends State<ChooseFromGalleryPage> {
         });
       }
     } else {
-
       print('No image selected.');
     }
   }
@@ -55,6 +58,29 @@ class _ChooseFromGalleryPageState extends State<ChooseFromGalleryPage> {
       ],
     );
     return croppedFile != null ? File(croppedFile.path) : null;
+  }
+
+  Future<void> _uploadImage() async {
+    if (_selectedImage == null) return;
+
+    var uri = Uri.parse('http://192.168.100.45:5000/upload');
+    var request = http.MultipartRequest('POST', uri);
+    var file = await http.MultipartFile.fromPath('file', _selectedImage!.path);
+    request.files.add(file);
+
+    var response = await request.send();
+    if (response.statusCode == 200) {
+      var responseBody = await response.stream.bytesToString();
+      var jsonResponse = jsonDecode(responseBody);
+
+      // Navigate to ResultPage with the response
+      Navigator.push(
+        context as BuildContext,
+        MaterialPageRoute(builder: (context) => ResultPage(result: jsonResponse)),
+      );
+    } else {
+      print('Upload failed');
+    }
   }
 
   @override
@@ -87,26 +113,26 @@ class _ChooseFromGalleryPageState extends State<ChooseFromGalleryPage> {
                 elevation: 5,
               ),
             ),
-            SizedBox(height: 20),
+            SizedBox(height: 15),
             if (_selectedImage != null)
               Column(
                 children: [
                   Text(
                     'Preview:',
                     style: TextStyle(
-                      fontSize: 20,
+                      fontSize: 15,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 10),
+                  SizedBox(height: 15,width: 20,),
                   Image.file(
                     _selectedImage!,
-                    height: 200,
+                    height: 80,
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 30),
                 ],
               ),
-            Spacer(),
+            
             Text(
               "Instructions:",
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
@@ -121,16 +147,13 @@ class _ChooseFromGalleryPageState extends State<ChooseFromGalleryPage> {
             Center(
               child: Image.asset(
                 'assets/images/image_example.jpg', // Ensure this image exists in your assets folder
-                height: 200,
+                height: 100,
               ),
             ),
             Spacer(),
             Center(
               child: ElevatedButton(
-                onPressed: () {
-                  // Handle check data
-                  print('Check data about given Serial No.');
-                },
+                onPressed: _uploadImage,
                 child: Text('Check data about given Serial No.'),
                 style: ElevatedButton.styleFrom(
                   padding: EdgeInsets.symmetric(vertical: 15, horizontal: 20),

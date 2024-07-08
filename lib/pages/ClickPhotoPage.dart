@@ -1,9 +1,14 @@
 import 'dart:io';
+import 'dart:convert'; // Import dart:convert for jsonDecode
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:http/http.dart' as http;
+import 'package:path/path.dart' as p;
+import 'package:async/async.dart';
 import '../appbar.dart';
 import 'Takephoto.dart';
 import 'package:camera/camera.dart';
+import 'ResultPage.dart'; // Add import
 
 class ClickPhotoPage extends StatefulWidget {
   final CameraDescription camera;
@@ -28,6 +33,25 @@ class _ClickPhotoPageState extends State<ClickPhotoPage> {
         _imagePath = imagePath;
       });
     }
+  }
+
+  Future<void> _uploadImage() async {
+    if (_imagePath == null) return;
+
+    var uri = Uri.parse('http://192.168.100.45:5000/upload'); // Replace 192.168.x.x with your local IP address
+    var request = http.MultipartRequest('POST', uri);
+    var file = await http.MultipartFile.fromPath('file', _imagePath!);
+    request.files.add(file);
+
+    var response = await request.send();
+    var responseBody = await response.stream.bytesToString();
+    var jsonResponse = jsonDecode(responseBody);
+
+      // Navigate to ResultPage with the response
+    Navigator.push(
+      context,
+        MaterialPageRoute(builder: (context) => ResultPage(result: jsonResponse)),
+      );
   }
 
   @override
@@ -89,10 +113,7 @@ class _ClickPhotoPageState extends State<ClickPhotoPage> {
             Spacer(),
             Center(
               child: ElevatedButton(
-                onPressed: () {
-                  // Handle check data
-                  print('Check data about given Serial No.');
-                },
+                onPressed: _uploadImage,
                 child: Text('Check data about given Serial No.'),
                 style: ElevatedButton.styleFrom(
                   padding: EdgeInsets.symmetric(vertical: 15, horizontal: 20),
@@ -109,16 +130,5 @@ class _ClickPhotoPageState extends State<ClickPhotoPage> {
         ),
       ),
     );
-  }
-
-  Future<void> pickImage(ImageSource source) async {
-    final picker = ImagePicker();
-    final pickedFile = await picker.pickImage(source: source);
-    if (pickedFile != null) {
-      // Handle the selected image file
-      print('Image selected: ${pickedFile.path}');
-    } else {
-      print('No image selected.');
-    }
   }
 }
