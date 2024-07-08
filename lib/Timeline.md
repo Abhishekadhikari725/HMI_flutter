@@ -76,23 +76,23 @@
 
 ## 5. Enhancements and Finalization Phase
 
-### Week 10: Improving OCR Accuracy
+### Week 10: Database Connection overviewing
 
-**Problem Identification**:
+**Connection with DBMS**:
 
-- Realize that OCR accuracy decreases with noisy backgrounds.
+- Database model is available in teams overviewing database for result presenetation in the flutter app.
 
-**Solution**:
+**Overviewing medium**:
 
-- Implement a feature in the frontend to allow users to crop the image within a rectangular frame, focusing on the serial number area.
+- Database can be properly viewed from the application Dbeaver from where we can study about how should I query the data using serial no which is detected by serial number.
 
-### Week 11-12: Adding Image Cropping and Rotation Features
+### Week 11-12: Implementation of DBMS connection in sqlite 
 
 **Enhancements**:
 
-- Integrate image cropping and rotation functionality in the Flutter app.
-- Allow users to select and adjust the area of the image that contains the serial number.
-- Ensure the cropped image is then sent to the backend for OCR processing.
+- After proper study of database we can go forward to connect backend python with database.
+- Python can provide query to extract proper result and display in app.
+- overviewing the way to return the result and display in the app.
 
 ### Week 13: Backend Integration for Image Processing
 
