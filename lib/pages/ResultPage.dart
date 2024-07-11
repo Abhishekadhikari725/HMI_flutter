@@ -7,6 +7,11 @@ class ResultPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final message = result['message'] as String;
+    final tableData = result['table_data'] as Map<String, dynamic>;
+    final columns = List<String>.from(tableData['columns']);
+    final row = List<dynamic>.from(tableData['rows']);  // Assuming rows contain a single row
+
     return Scaffold(
       appBar: AppBar(
         title: Text('Result'),
@@ -16,12 +21,66 @@ class ResultPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Result:',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Text(
+                message,
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 15,
+              ),
             ),
-            SizedBox(height: 20),
-            Text(result['message'].toString()),
+            SizedBox(height: 10),
+            Expanded(
+              child: ListView.builder(
+                itemCount: row.length,
+                itemBuilder: (context, index) {
+                  if (index >= columns.length) {
+                    return Container();  // Prevent out of range errors
+                  }
+                  return Card(
+                    elevation: 4.0,
+                    margin: EdgeInsets.symmetric(vertical: 10.0, horizontal: 5.0),
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 5.0),
+                            child: Row(
+                              children: [
+                                Flexible(
+                                  flex: 1,
+                                  child: Text(
+                                    '${columns[index]}: ',
+                                    style: TextStyle(fontWeight: FontWeight.bold),
+                                    maxLines: 3,
+                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: true,
+                                  ),
+                                ),
+                                SizedBox(width: 5),
+                                Flexible(
+                                  flex: 1,
+                                  child: Text(
+                                    row[index].toString(),
+                                    style: TextStyle(color: Colors.grey[700]),
+                                    maxLines: 3,
+                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: true,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
           ],
         ),
       ),

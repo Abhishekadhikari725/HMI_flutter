@@ -1,24 +1,39 @@
 
 import pytesseract
 import PIL.Image
-import cv2
-
+import re
 
 def serial_no(image):
-    myconfig = r"--psm 6 --oem 3"
+    # Configure Tesseract with whitelist
+    myconfig = r"--psm 4 --oem 3"
 
-    text=pytesseract.image_to_string(PIL.Image.open(image),config = myconfig)
+    # Extract text from the image
+    text = pytesseract.image_to_string(PIL.Image.open(image), config=myconfig)
     print("Start from here:")
     print(text)
 
-    serial_no=["-V","- V","- ¥","Serial","Serial No.","Setial No."]
-    present=False
+    # Define the serial number patterns to look for
+    serial_patterns = [
+        r"Serial No\. \d{8} -V\d{9}",
+        r"Setial No\. \d{8} -V\d{8}",
+        r"Serial No \d{8} -V\d{8}",
+        r"Setial No \d{8} - V\d{8}"
+    ]
+    
+    present = False
+    matched_serial_no = None
 
-    for s in serial_no:
-        if s in text:
-            present =True
-    print(f"Serial number is present in the image {image} given")
-    return present,text
-            
-
-
+    # Check if any of the serial number patterns are present in the text
+    for pattern in serial_patterns:
+        match = re.search(pattern, text)
+        if match:
+            present = True
+            matched_serial_no = match.group()
+            break
+    
+    if present:
+        print(f"Serial number found in the image {image}: {matched_serial_no}")
+    else:
+        print(f"No serial number found in the image {image}")
+    print(present)
+    return present, text

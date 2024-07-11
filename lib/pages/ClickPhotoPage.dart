@@ -47,11 +47,32 @@ class _ClickPhotoPageState extends State<ClickPhotoPage> {
     var responseBody = await response.stream.bytesToString();
     var jsonResponse = jsonDecode(responseBody);
 
-      // Navigate to ResultPage with the response
-    Navigator.push(
-      context,
-        MaterialPageRoute(builder: (context) => ResultPage(result: jsonResponse)),
+    if (jsonResponse['table_data'] != null) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (context) => ResultPage(result: jsonResponse)),
       );
+    } else {
+      // Handle case where no table data is available
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text("No Data"),
+            content: Text(jsonResponse['message']),
+            actions: <Widget>[
+              TextButton(
+                child: Text("OK"),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+            ],
+          );
+        },
+      );
+    }
   }
 
   @override

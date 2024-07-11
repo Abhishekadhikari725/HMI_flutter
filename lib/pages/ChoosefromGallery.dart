@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:http/http.dart' as http;
-import 'package:path/path.dart';
+import 'package:path/path.dart' as p;
 import 'package:async/async.dart';
 import '../appbar.dart';
 import 'ResultPage.dart'; 
@@ -53,7 +53,7 @@ class _ChooseFromGalleryPageState extends State<ChooseFromGalleryPage> {
           lockAspectRatio: false,
         ),
         IOSUiSettings(
-          minimumAspectRatio: 1.0,
+          minimumAspectRatio: 0.1,
         ),
       ],
     );
@@ -69,17 +69,34 @@ class _ChooseFromGalleryPageState extends State<ChooseFromGalleryPage> {
     request.files.add(file);
 
     var response = await request.send();
-    if (response.statusCode == 200) {
-      var responseBody = await response.stream.bytesToString();
-      var jsonResponse = jsonDecode(responseBody);
+    var responseBody = await response.stream.bytesToString();
+    var jsonResponse = jsonDecode(responseBody);
 
-      // Navigate to ResultPage with the response
+    if (jsonResponse['table_data'] != null) {
       Navigator.push(
-        context as BuildContext,
-        MaterialPageRoute(builder: (context) => ResultPage(result: jsonResponse)),
+        context,
+        MaterialPageRoute(
+            builder: (context) => ResultPage(result: jsonResponse)),
       );
     } else {
-      print('Upload failed');
+      // Handle case where no table data is available
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text("No Data"),
+            content: Text(jsonResponse['message']),
+            actions: <Widget>[
+              TextButton(
+                child: Text("OK"),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+            ],
+          );
+        },
+      );
     }
   }
 

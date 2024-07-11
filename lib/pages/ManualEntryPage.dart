@@ -1,8 +1,66 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import '../appbar.dart';
+import 'ResultPage.dart';
 
-class ManualEntryPage extends StatelessWidget {
+class ManualEntryPage extends StatefulWidget {
   const ManualEntryPage({super.key});
+
+  @override
+  _ManualEntryPageState createState() => _ManualEntryPageState();
+}
+
+class _ManualEntryPageState extends State<ManualEntryPage> {
+  final TextEditingController _controller = TextEditingController();
+
+  Future<void> _checkData() async {
+    final serialNumber = _controller.text.trim();
+    if (serialNumber.isEmpty) {
+      _showAlertDialog("Error", "Please enter a serial number.");
+      return;
+    }
+
+    var uri = Uri.parse('http://192.168.100.45:5000/manualserial'); // Update to your server endpoint
+    var response = await http.post(
+      uri,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({"serial_number": serialNumber}),
+    );
+
+    var jsonResponse = jsonDecode(response.body);
+
+    if (jsonResponse['table_data'] != null) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (context) => ResultPage(result: jsonResponse)),
+      );
+    } else {
+      // Handle case where no table data is available
+      _showAlertDialog("No Data", jsonResponse['message']);
+    }
+  }
+
+  void _showAlertDialog(String title, String content) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title),
+          content: Text(content),
+          actions: <Widget>[
+            TextButton(
+              child: Text("OK"),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -22,6 +80,7 @@ class ManualEntryPage extends StatelessWidget {
             ),
             SizedBox(height: 20),
             TextField(
+              controller: _controller,
               decoration: InputDecoration(
                 labelText: 'Enter Serial Number',
                 border: OutlineInputBorder(),
@@ -41,10 +100,7 @@ class ManualEntryPage extends StatelessWidget {
             Spacer(),
             Center(
               child: ElevatedButton(
-                onPressed: () {
-                  // Handle check data
-                  print('Check data about given Serial No.');
-                },
+                onPressed: _checkData,
                 child: Text('Check data about given Serial No.'),
                 style: ElevatedButton.styleFrom(
                   padding: EdgeInsets.symmetric(vertical: 15, horizontal: 20),
