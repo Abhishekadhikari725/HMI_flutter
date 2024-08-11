@@ -38,9 +38,12 @@ Develop a mobile machine vision application with two primary use-cases:
 
 #### **5. Database Integration Phase**
 - **Week 10-12:** Connected Python backend with the SQLite database
+- **Week 13:** Backend scripts were modified to process cropped images and return accurate results.
+
 
 #### **6. Testing and Deployment Phase**
-- **Week 14-16:** Tested, debugged, and prepared the application for deployment
+- **Week 14-15**: Extensive testing ensured that all features worked seamlessly and that the OCR accuracy was acceptable.
+- **Week 16:** Tested, debugged, and prepared the application for deployment
 
 ---
 
@@ -79,7 +82,7 @@ Develop a mobile machine vision application with two primary use-cases:
 
   <img src="result_page.png" alt="Result Display" width="250"/>
 
-  
+
 
 ### **Personal Reflection**
 
