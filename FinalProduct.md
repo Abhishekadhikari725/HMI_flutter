@@ -53,20 +53,44 @@ Develop a mobile machine vision application with two primary use-cases:
   - **User Interface**: Provided a clean, intuitive UI for ease of use.
 
 - **Application Screenshots:**
-  ![Home Screen](/home/abhicodenow/Documents/Coding/first/homepage.jpeg)
-  ![Clicking Image Process](/home/abhicodenow/Documents/Coding/first/click_page.jpeg)
-  ![Choosing Image Process](/home/abhicodenow/Documents/Coding/first/choose_page.jpeg)
-  ![Manual Entry Process](/home/abhicodenow/Documents/Coding/first/manual_page.jpeg)
-  ![Result Display](/home/abhicodenow/Documents/Coding/first/result_page.jpeg)
 
----
+  - **Home Page:**
+
+
+  <img src="homepage.png" alt="Home Screen" width="250"/>
+
+  - **Clicking Image Process:**
+
+
+  <img src="click_page.png" alt="Clicking Image Process" width="250"/>
+
+  - **Choosing Image Process:**
+
+
+  <img src="choose_page.png" alt="Choosing Image Process" width="250"/>
+
+  - **Manual Entry Process:**
+
+
+  <img src="manual_page.png" alt="Manual Entry Process" width="250"/>
+
+  - **Result Display:**
+
+
+  <img src="result_page.png" alt="Result Display" width="250"/>
+
+  
 
 ### **Personal Reflection**
 
 #### **What I Learned:**
 - Gained proficiency in **Flutter** and **Python**.
 - Mastered the integration of **OCR technology** with mobile applications.
-- Enhanced my understanding of **database management** and **API development**.
+- Enhanced my understanding of **database management** and *jpeg
+jpeg
+jpeg
+jpeg
+jpeg*API development**.
 
 #### **What I Liked the Most:**
 - **Seamless Integration**: Successfully combined frontend and backend components to create a cohesive application.
