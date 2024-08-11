@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:first/Base_url.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../appbar.dart';
@@ -21,7 +22,7 @@ class _ManualEntryPageState extends State<ManualEntryPage> {
       return;
     }
 
-    var uri = Uri.parse('http://192.168.100.45:5000/manualserial'); // Update to your server endpoint
+    var uri = Uri.parse('$urls/manualserial'); // Update to your server endpoint
     var response = await http.post(
       uri,
       headers: {'Content-Type': 'application/json'},

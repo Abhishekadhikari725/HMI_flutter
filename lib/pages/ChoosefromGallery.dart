@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:convert';
+import 'package:first/Base_url.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:image_cropper/image_cropper.dart';
@@ -7,7 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 import 'package:async/async.dart';
 import '../appbar.dart';
-import 'ResultPage.dart'; 
+import 'ResultPage.dart';
 
 class ChooseFromGalleryPage extends StatefulWidget {
   const ChooseFromGalleryPage({super.key});
@@ -63,7 +64,7 @@ class _ChooseFromGalleryPageState extends State<ChooseFromGalleryPage> {
   Future<void> _uploadImage() async {
     if (_selectedImage == null) return;
 
-    var uri = Uri.parse('http://192.168.100.45:5000/upload');
+    var uri = Uri.parse('$urls/upload');
     var request = http.MultipartRequest('POST', uri);
     var file = await http.MultipartFile.fromPath('file', _selectedImage!.path);
     request.files.add(file);
@@ -141,7 +142,10 @@ class _ChooseFromGalleryPageState extends State<ChooseFromGalleryPage> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 15,width: 20,),
+                  SizedBox(
+                    height: 15,
+                    width: 20,
+                  ),
                   Image.file(
                     _selectedImage!,
                     height: 80,
@@ -149,7 +153,6 @@ class _ChooseFromGalleryPageState extends State<ChooseFromGalleryPage> {
                   SizedBox(height: 30),
                 ],
               ),
-            
             Text(
               "Instructions:",
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),

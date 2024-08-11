@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:convert'; // Import dart:convert for jsonDecode
+import 'package:first/Base_url.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
@@ -38,7 +39,8 @@ class _ClickPhotoPageState extends State<ClickPhotoPage> {
   Future<void> _uploadImage() async {
     if (_imagePath == null) return;
 
-    var uri = Uri.parse('http://192.168.100.45:5000/upload'); // Replace 192.168.x.x with your local IP address
+    var uri = Uri.parse(
+        '$urls/upload'); // Replace 192.168.x.x with your local IP address
     var request = http.MultipartRequest('POST', uri);
     var file = await http.MultipartFile.fromPath('file', _imagePath!);
     request.files.add(file);
