@@ -60,27 +60,27 @@ Develop a mobile machine vision application with two primary use-cases:
   - **Home Page:**
 
 
-  <img src="homepage.png" alt="Home Screen" width="250"/>
+  <img src="final_result_ss/homepage.png" alt="Home Screen" width="250"/>
 
   - **Clicking Image Process:**
 
 
-  <img src="click_page.png" alt="Clicking Image Process" width="250"/>
+  <img src="final_result_ss/click_page.png" alt="Clicking Image Process" width="250"/>
 
   - **Choosing Image Process:**
 
 
-  <img src="choose_page.png" alt="Choosing Image Process" width="250"/>
+  <img src="final_result_ss/choose_page.png" alt="Choosing Image Process" width="250"/>
 
   - **Manual Entry Process:**
 
 
-  <img src="manual_page.png" alt="Manual Entry Process" width="250"/>
+  <img src="final_result_ss/manual_page.png" alt="Manual Entry Process" width="250"/>
 
   - **Result Display:**
 
 
-  <img src="result_page.png" alt="Result Display" width="250"/>
+  <img src="final_result_ss/result_page.png" alt="Result Display" width="250"/>
 
 
 
